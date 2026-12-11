@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LLM Control Center · 여러 AI가 한 방에서 같이 일해요</title>
+  <meta name="description" content="Claude, Gemini, Codex, Ollama를 한 대화방에 모으세요. 팀장 AI가 일을 나누고, 서로의 답을 검산해 하나로 정리해요. 내 컴퓨터에서 결제 없이 시작해요." />
+  <link rel="canonical" href="https://llm-control-center.github.io/service-release/" />
+  <meta name="theme-color" content="#0F1115" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="LLM Control Center" />
+  <meta property="og:title" content="여러 AI가 한 방에서 같이 일해요 · LLM Control Center" />
+  <meta property="og:description" content="팀장 AI가 일을 나누고, 서로의 답을 검산해 하나로 정리해요. 내 컴퓨터에서, 결제 없이." />
+  <meta property="og:url" content="https://llm-control-center.github.io/service-release/" />
+  <meta property="og:image" content="https://llm-control-center.github.io/service-release/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="LLM Control Center: 여러 AI가 한 방에서 같이 일해요" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="여러 AI가 한 방에서 같이 일해요 · LLM Control Center" />
+  <meta name="twitter:description" content="팀장 AI가 일을 나누고, 서로의 답을 검산해 하나로 정리해요. 내 컴퓨터에서, 결제 없이." />
+  <meta name="twitter:image" content="https://llm-control-center.github.io/service-release/assets/og.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LLM Control Center",
+    "description": "여러 AI를 한 대화방에 모아 일을 나누고 서로의 답을 검산하는 로컬 전용 앱",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "macOS (Node.js 20 이상)",
+    "softwareVersion": "0.1.0",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "url": "https://llm-control-center.github.io/service-release/",
+    "downloadUrl": "https://github.com/LLM-control-center/service-release"
+  }
+  </script>
+  <script type="application/ld+json" id="faq-ld"></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="#top" aria-label="LLM Control Center 처음으로">
+        <img src="assets/favicon.svg" width="24" height="24" alt="" />
+        <span>LLM Control Center</span>
+      </a>
+      <nav class="nav-links" aria-label="페이지 안 이동">
+        <a href="#how">작동 방식</a>
+        <a href="#strengths">강점</a>
+        <a href="#install">설치</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary btn-md" href="#install" data-event="cta-nav">무료로 설치하기</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <h1>여러 AI가 한 방에서<br />같이 일해요</h1>
+        <p class="lead">Claude, Gemini, Codex, Ollama를 한 대화방에 모으세요. 팀장 AI가 강점대로 일을 나누고, 서로의 답을 검산해 하나로 정리해요.</p>
+        <div class="buttons">
+          <a class="btn btn-primary btn-lg" href="#install" data-event="cta-hero">무료로 설치하기</a>
+          <a class="btn btn-secondary btn-lg" href="https://github.com/LLM-control-center/service-release" data-event="github-hero">GitHub에서 코드 보기</a>
+        </div>
+        <p class="meta">Node.js 20 이상 · 별도 패키지 설치 없음 · API 키 없이도 시작</p>
+        <p class="os-note" id="os-note" hidden></p>
+        <div class="works">
+          <p class="caption">함께 쓸 수 있는 AI</p>
+          <ul class="ai-list">
+            <li style="--dot:#E0895A">Claude</li><li style="--dot:#5BB4F0">Gemini</li><li style="--dot:#C792EA">Codex</li>
+            <li style="--dot:#9AA2B5">Ollama</li><li style="--dot:#9AA2B5">OpenRouter</li><li style="--dot:#9AA2B5">Groq</li>
+            <li style="--dot:#E8D06A">피클</li><li style="--dot:#F2A2C4">Muse</li>
+          </ul>
+        </div>
+        <figure class="shot shot-hero">
+          <img src="assets/screens/room.webp" width="1440" height="900" alt="대화방 화면: 팀장 Claude가 일을 나누고, Gemini와 Claude가 답한 뒤 숫자 검산이 일치한다고 표시한 모습" fetchpriority="high" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2>AI마다 창을 따로 열고<br />답을 옮기고 있나요?</h2>
+          <p>같은 질문을 여러 번 하고, 답을 복사해 서로 확인시키고, 숫자는 직접 다시 계산하죠. 그 일을 대화방 하나가 맡아요.</p>
+        </header>
+        <div class="compare">
+          <div class="compare-col">
+            <h3>지금은</h3>
+            <ul>
+              <li>AI마다 탭을 열고 같은 질문을 반복해요</li>
+              <li>답을 복사해서 다른 AI에게 확인을 부탁해요</li>
+              <li>합계·날짜·빠진 항목은 직접 다시 봐요</li>
+              <li>대화 기록은 도구마다 흩어져 있어요</li>
+            </ul>
+          </div>
+          <div class="compare-col after">
+            <h3>LLM Control Center에서는</h3>
+            <ul>
+              <li>한 번 보내면 팀장 AI가 강점대로 나눠 맡겨요</li>
+              <li>동시에 답하게 하고 서로 교차검증해요</li>
+              <li>숫자는 코드로 검산하고, 빠진 항목은 자동으로 찾아요</li>
+              <li>Claude Code·Codex·Gemini CLI 세션을 한 목록에서 봐요</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="how">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2>보내면, 나누고, 검산하고, 정리해요</h2>
+          <p>메시지 하나만 보내면 나머지는 AI 팀이 순서대로 처리해요.</p>
+        </header>
+        <ol class="grid-4 items">
+          <li><span class="num">01</span><h3>연결</h3><p>설치·로그인된 CLI, 실행 중인 Ollama, 등록한 키를 찾아 대화방에 자동으로 참가시켜요.</p></li>
+          <li><span class="num">02</span><h3>나눠 맡기기</h3><p>팀장 AI가 긴 문서, 코드, 빠른 답 같은 강점을 보고 일을 나눠 줘요.</p></li>
+          <li><span class="num">03</span><h3>검산과 검수</h3><p>숫자는 코드로 다시 계산하고, 빠진 항목과 지어낸 내용은 검수 AI가 확인해요.</p></li>
+          <li><span class="num">04</span><h3>하나로 정리</h3><p>팀장이 답을 하나로 종합해요. 토론 모드에서는 심판 AI가 결론을 내요.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="strengths">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2>믿고 맡길 수 있게 만든 장치들</h2>
+          <p>AI 말만 믿지 않도록 코드와 다른 AI로 한 번 더 확인해요.</p>
+        </header>
+        <ul class="grid-3 items">
+          <li><h3>결제 없이 시작</h3><p>Gemini CLI, Codex CLI(ChatGPT Free), Ollama, 무료 API 키로 참여해요. 아무것도 없으면 Mock으로 흐름부터 볼 수 있어요.</p></li>
+          <li><h3>내 컴퓨터에서만</h3><p>서버는 이 컴퓨터(127.0.0.1)에서만 열리고, 데이터와 키는 내 계정만 읽을 수 있게 저장해요.</p></li>
+          <li><h3>숫자는 코드로 검산</h3><p>합계, 개수, 비율을 AI 말이 아니라 코드로 다시 계산해요. 틀리면 검수 AI가 고쳐요.</p></li>
+          <li><h3>다룬 척도 잡아내요</h3><p>요청한 항목을 하나씩 나눠 답에 실제로 들어갔는지 대조해요.</p></li>
+          <li><h3>API 없는 앱도 참여</h3><p>피클, Muse, 구독 중인 앱은 복사·붙여넣기 참가자로 넣어 같이 대화해요.</p></li>
+          <li><h3>기기 간 동기화 (선택)</h3><p>대화와 세션 기록을 종단간 암호화(AES-256-GCM)해서 내 기기끼리 주고받아요.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section alt" id="features">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2>한 화면에서 굴러가는 AI 팀</h2>
+          <p>대화방, 세션 모음, 연결 도우미를 오가며 써요. 화면은 곧 앱에 적용될 새 디자인이에요.</p>
+        </header>
+        <div class="feature">
+          <div class="feature-text">
+            <h3>동시 답변 비교와 AI 토론</h3>
+            <p>모든 AI가 서로의 답을 보지 않고 동시에 답하고, 답이 나란히 놓여요. 팀장이 교차검증해 하나로 종합하고, ⚖ 토론에서는 입장을 나눠 반박한 뒤 심판이 결론을 내요.</p>
+            <p class="caption">비교 모드 · 토론 · 검수 역할</p>
+          </div>
+          <figure class="shot" style="--crop-x:-176px;--crop-y:-120px"><img src="assets/screens/compare.webp" width="1440" height="900" alt="답 비교 화면: 같은 질문에 대한 세 AI의 답이 나란히 놓이고 토론을 준비하는 모습" loading="lazy" /></figure>
+        </div>
+        <div class="feature reverse">
+          <div class="feature-text">
+            <h3>흩어진 AI 세션을 한곳에서</h3>
+            <p>Claude Code, Codex CLI, Gemini CLI, Copilot CLI, OpenCode 기록과 ChatGPT·Claude.ai 내보내기를 한 목록에서 검색해요. 고른 세션은 대화방으로 가져와 다른 AI와 이어서 논의해요.</p>
+            <p class="caption">5초마다 자동 새로고침 · 원본은 읽기만 해요</p>
+          </div>
+          <figure class="shot" style="--crop-x:0px;--crop-y:0px"><img src="assets/screens/sessions.webp" width="1440" height="900" alt="세션 모음 화면: 여러 CLI의 대화 기록 목록과 열어 본 세션" loading="lazy" /></figure>
+        </div>
+        <div class="feature">
+          <div class="feature-text">
+            <h3>AI 연결 도우미</h3>
+            <p>이 컴퓨터에 이미 설치·로그인된 CLI와 실행 중인 Ollama를 찾아 "무료로 / 내 컴퓨터에서만 / 성능 우선" 기준으로 추천해요. 키를 붙여 넣으면 바로 연결을 시험해요.</p>
+            <p class="caption">설치 명령 복사 · 연결 테스트</p>
+          </div>
+          <figure class="shot" style="--crop-x:-176px;--crop-y:-60px"><img src="assets/screens/settings.webp" width="1440" height="900" alt="설정 화면: AI 연결 도우미" loading="lazy" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2>명령 두 줄이면 첫 대화를 시작해요</h2>
+          <p>설치 파일 없이 Node.js로 실행해요. AI가 하나도 없어도 Mock 참가자로 바로 써 볼 수 있어요.</p>
+        </header>
+        <div class="install">
+          <ol class="steps items">
+            <li><span class="num">01</span><h3>Node.js 20 이상 설치</h3><p><a href="https://nodejs.org/">nodejs.org</a>에서 LTS 버전을 받아요.</p></li>
+            <li><span class="num">02</span><h3>코드 받기</h3><p>GitHub에서 저장소를 내려받아요.</p>
+              <div class="code"><code>git clone https://github.com/LLM-control-center/service-release.git</code><button type="button" class="copy" aria-label="명령 복사">복사</button></div></li>
+            <li><span class="num">03</span><h3>실행하기</h3><p>브라우저에서 <code class="inline">http://127.0.0.1:4317</code>을 열어요.</p>
+              <div class="code"><code>cd service-release &amp;&amp; npm start</code><button type="button" class="copy" aria-label="명령 복사">복사</button></div></li>
+            <li><span class="num">04</span><h3>AI 연결하기</h3><p>설정 → AI 연결 도우미에서 쓸 수 있는 AI를 한 번에 추가해요.</p></li>
+          </ol>
+          <aside class="needs" aria-labelledby="needs-title">
+            <h3 id="needs-title">필요한 것</h3>
+            <dl>
+              <dt>Node.js 20 이상</dt><dd>npm 패키지는 따로 설치하지 않아도 돼요.</dd>
+              <dt>macOS (Windows·Linux는 확인 전)</dt><dd>지금은 macOS에서 확인했어요.</dd>
+              <dt>AI 하나 이상 (선택)</dt><dd>없으면 Mock 참가자로 흐름부터 시험해요.</dd>
+              <dt>인터넷 (AI 호출할 때만)</dt><dd>Ollama 같은 로컬 모델은 인터넷 없이도 돼요.</dd>
+            </dl>
+            <p class="needs-sub">결제 없이 쓸 수 있는 AI</p>
+            <ul class="ai-list free">
+              <li>Gemini CLI</li><li>Codex CLI</li><li>Ollama</li><li>Gemini API</li><li>OpenRouter</li><li>Groq</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2>자주 묻는 질문</h2>
+          <p>더 궁금한 점은 <a href="https://github.com/LLM-control-center/service-release/issues">GitHub 이슈</a>로 남겨 주세요.</p>
+        </header>
+        <div class="faq" id="faq-list">
+          <details open><summary>정말 무료인가요?</summary><div class="answer"><p>앱은 무료예요. AI 사용료는 각 서비스 기준인데, Gemini CLI·Codex CLI 무료 계정, Ollama 로컬 모델, Gemini API·OpenRouter·Groq 무료 등급으로 결제 없이 쓸 수 있어요. 무료 등급은 하루 요청 수 제한이 있어요.</p></div></details>
+          <details><summary>내 대화가 외부로 나가나요?</summary><div class="answer"><p>앱 서버는 이 컴퓨터(127.0.0.1)에서만 열리고 대화는 내 컴퓨터의 data 폴더에 저장돼요. 바깥으로 나가는 건 내가 고른 AI 서비스에 보내는 내용뿐이에요. 동기화를 켜면 기기에서 암호화한 내용만 중계 서버에 올라가요.</p></div></details>
+          <details><summary>어떤 AI를 쓸 수 있나요?</summary><div class="answer"><p>Claude, OpenAI와 호환 서버, Gemini, Ollama, OpenRouter, Groq를 API로, Gemini CLI·Codex CLI·Claude Code는 로그인 그대로 연결해요. 피클, Muse처럼 API가 없는 앱은 복사·붙여넣기로 참여해요.</p></div></details>
+          <details><summary>API 키가 하나도 없어도 되나요?</summary><div class="answer"><p>네. 로그인된 CLI가 있으면 키 없이 자동으로 연결되고, 아무것도 없으면 Mock 참가자로 전체 흐름을 시험할 수 있어요.</p></div></details>
+          <details><summary>예전에 다른 AI와 나눈 대화도 볼 수 있나요?</summary><div class="answer"><p>Claude Code, Codex CLI, Gemini CLI, Copilot CLI, OpenCode, pi 기록을 자동으로 읽어 와요. ChatGPT·Claude.ai는 내보내기 파일(conversations.json)을 올리면 돼요. 원본 폴더는 읽기만 해요.</p></div></details>
+          <details><summary>휴대폰에서도 쓸 수 있나요?</summary><div class="answer"><p>모바일 앱은 아직 없어요. 접속 토큰(LLMCC_TOKEN)을 정하고 열면 같은 네트워크의 휴대폰 브라우저에서 쓸 수 있어요. 화면은 좁은 폭에 맞게 바뀌어요.</p></div></details>
+          <details><summary>설치할 때 보안 경고가 뜨나요?</summary><div class="answer"><p>설치 파일이 아니라 Node.js로 실행해서 앱 서명 경고는 뜨지 않아요. CLI는 읽기 전용·빈 작업 폴더에서 돌아서 내 프로젝트 파일을 건드리지 않아요.</p></div></details>
+          <details><summary>업데이트와 문제 신고는 어떻게 하나요?</summary><div class="answer"><p>저장소 폴더에서 <code class="inline">git pull</code>을 하면 최신 버전이 돼요. 문제나 제안은 <a href="https://github.com/LLM-control-center/service-release/issues">GitHub 이슈</a>로 알려 주세요.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <div class="wrap">
+        <h2>여러 AI를 한 팀으로 써 보세요</h2>
+        <p class="lead">내 컴퓨터에서, 결제 없이, 지금 쓰는 AI 그대로 시작해요.</p>
+        <a class="btn btn-primary btn-lg" href="#install" data-event="cta-bottom">무료로 설치하기</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="logo"><img src="assets/favicon.svg" width="24" height="24" alt="" /><span>LLM Control Center</span></p>
+        <p class="caption">v0.1.0 · 내 컴퓨터에서 도는 여러 AI 대화방</p>
+        <p class="caption">© 2026 LLM Control Center</p>
+      </div>
+      <nav class="footer-links" aria-label="바깥 링크">
+        <a href="https://github.com/LLM-control-center/service-release">GitHub</a>
+        <a href="https://github.com/LLM-control-center/service-release/commits/main">릴리스 노트</a>
+        <a href="https://github.com/LLM-control-center/service-release/issues">문제 신고 · 피드백</a>
+        <a href="https://github.com/LLM-control-center/service-release#보안">개인정보 안내</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="main.js" defer></script>
+</body>
+</html>

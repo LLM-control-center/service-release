@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://llm-control-center.github.io/service-release/sitemap.xml

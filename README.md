@@ -31,7 +31,13 @@
 - AI마다 볼 수 있는 범위를 정할 수 있어요: 대화 전체 / 최근 12개 / 이번 요청과 그 답만, 사진 보내기 여부. 피클과 Muse는 기본으로 "이번 요청과 그 답만"을 봐요.
 - 사진은 실제 이미지 파일인지 파일 앞부분으로 확인하고, 한 번에 4장, 장당 5MB까지만 받아요. 화면에는 CSP, 프레임 차단, nosniff 헤더가 붙어요.
 
-## 실행
+## 설치
+
+- **Mac**: [Releases](https://github.com/LLM-control-center/service-release/releases/latest)에서 `LLM-Control-Center-mac.dmg`를 받아 응용 프로그램 폴더로 옮기면 돼요. 서버가 앱 안에서 돌고, 데이터는 `~/Library/Application Support/LLM Control Center/data`에 저장돼요.
+- **Android**: 같은 곳의 `LLM-Control-Center-android.apk`. 휴대폰은 CLI를 돌릴 수 없어서 Mac 앱에 붙는 클라이언트예요. Mac 앱 메뉴 **휴대폰 연결…**에서 "휴대폰에서 접속 허용"을 켜고, 나온 주소와 6자리 코드를 입력하면 Mac의 화면을 그대로 써요. 코드는 10분 동안 한 번만 쓸 수 있고 5번 틀리면 30초 잠겨요. "연결된 휴대폰 모두 끊기"는 접속 토큰을 바꿔요. 같은 Wi-Fi에서는 HTTP라 내용이 암호화되지 않으니, 밖에서 쓰거나 공용 Wi-Fi라면 Tailscale 주소(100.x)를 쓰세요.
+- 설치 파일 빌드: `desktop/`(Electron, `npm run dist`)와 `android/`(Gradle). 공개 저장소에서 `vX.Y.Z` 태그를 올리면 GitHub Actions가 둘 다 빌드해 Release에 올려요(`release/workflows/build.yml`).
+
+## 코드로 실행
 
 Node.js 20 이상만 있으면 됩니다. npm 패키지 설치가 필요 없습니다.
 
@@ -136,6 +142,9 @@ src/rooms.js              대화방, 참가자별 메시지 변환, 자동 대�
 src/store.js              JSON 파일 저장소
 src/importers/            Claude Code, Codex, Gemini CLI, Copilot CLI, OpenCode, pi, 내보내기, 범용 파서
 public/                   웹 UI (빌드 없는 바닐라 JS)
+desktop/                  Mac 앱(Electron): 서버 내장, 휴대폰 연결(페어링 코드)
+android/                  Android 앱: Mac 앱에 붙는 WebView 클라이언트
+release/                  공개 저장소용 설치 파일 빌드 워크플로와 릴리스 안내
 test/                     node:test 테스트와 샘플 세션 파일
 ```
 

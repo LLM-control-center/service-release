@@ -1,0 +1,4 @@
+{"type":"session.start","data":{"sessionId":"abc","cwd":"/Users/me/web"},"timestamp":"2026-12-03T01:00:00Z"}
+{"type":"user.message","data":{"content":"README 고쳐줘"},"timestamp":"2026-12-03T01:00:01Z"}
+{"type":"tool.execution_start","data":{"toolName":"edit","arguments":{"path":"README.md"}},"timestamp":"2026-12-03T01:00:02Z"}
+{"type":"assistant.message","data":{"content":"README를 고쳤어요."},"timestamp":"2026-12-03T01:00:05Z"}

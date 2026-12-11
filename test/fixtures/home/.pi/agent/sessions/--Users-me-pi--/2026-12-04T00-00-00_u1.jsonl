@@ -1,0 +1,4 @@
+{"type":"session","version":3,"id":"u1","timestamp":"2026-12-04T00:00:00Z","cwd":"/Users/me/pi"}
+{"type":"message","id":"a1","parentId":null,"timestamp":"2026-12-04T00:00:01Z","message":{"role":"user","content":"빌드 고쳐줘","timestamp":1764806401000}}
+{"type":"message","id":"a2","parentId":"a1","timestamp":"2026-12-04T00:00:03Z","message":{"role":"assistant","content":[{"type":"thinking","thinking":"hmm"},{"type":"text","text":"확인할게요"},{"type":"toolCall","id":"t","name":"bash","arguments":{"command":"npm run build"}}]}}
+{"type":"message","id":"a3","parentId":"a2","timestamp":"2026-12-04T00:00:04Z","message":{"role":"toolResult","toolCallId":"t","toolName":"bash","content":[{"type":"text","text":"ok"}]}}

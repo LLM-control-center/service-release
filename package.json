@@ -1,0 +1,16 @@
+{
+  "name": "llm-control-center",
+  "version": "0.1.0",
+  "description": "Local service where multiple LLMs chat together, and where sessions from various LLM tools are collected in one place.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "relay": "node relay.js",
+    "test": "node --test test/*.test.js"
+  }
+}

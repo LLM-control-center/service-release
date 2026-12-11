@@ -1,0 +1,4 @@
+{"timestamp":"2026-12-01T09:00:00Z","type":"session_meta","payload":{"id":"xyz","cwd":"/Users/me/api","timestamp":"2026-12-01T09:00:00Z"}}
+{"timestamp":"2026-12-01T09:00:01Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"<environment_context>cwd</environment_context>"}]}}
+{"timestamp":"2026-12-01T09:00:02Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"테스트 추가해줘"}]}}
+{"timestamp":"2026-12-01T09:00:09Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"테스트를 추가했어요."}]}}

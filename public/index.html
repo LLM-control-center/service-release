@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LLM Control Center</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">LLM Control Center</div>
+    <nav class="tabs">
+      <button data-tab="rooms" class="active">대화방</button>
+      <button data-tab="sessions">세션 모음</button>
+      <button data-tab="settings">설정</button>
+    </nav>
+    <div id="side-rooms" class="side-panel">
+      <button id="new-room" class="primary wide">+ 새 대화방</button>
+      <ul id="room-list" class="list"></ul>
+    </div>
+    <div id="side-sessions" class="side-panel hidden">
+      <select id="source-filter"><option value="">모든 출처</option></select>
+      <input id="session-search" type="search" placeholder="제목/프로젝트 검색" />
+      <label class="upload">대화 파일 업로드 (ChatGPT·Claude.ai 내보내기, JSON/JSONL)
+        <input id="upload-input" type="file" accept=".json,.jsonl,.ndjson,application/json" hidden />
+      </label>
+      <div id="source-status" class="muted small"></div>
+      <ul id="session-list" class="list"></ul>
+    </div>
+  </aside>
+
+  <main id="main">
+    <section id="view-empty" class="view">
+      <div class="empty">
+        <h1>여러 AI를 한 방에</h1>
+        <p>왼쪽에서 대화방을 만들고 AI들을 참가자로 추가하세요.<br />
+          결제 없이도 Gemini CLI(Google 로그인), Codex CLI(ChatGPT Free), Ollama, 무료 API 키로 참여시킬 수 있어요.</p>
+        <p>“세션 모음”에서는 Claude Code · Codex · Gemini CLI · Copilot CLI · OpenCode · pi 로컬 기록, 직접 등록한 폴더, ChatGPT·Claude.ai 내보내기를 한곳에서 봅니다.</p>
+      </div>
+    </section>
+
+    <section id="view-room" class="view hidden">
+      <header class="room-head">
+        <input id="room-title" class="title-input" />
+        <input id="room-topic" class="topic-input" placeholder="대화 주제 (모든 AI의 시스템 프롬프트에 들어갑니다)" />
+        <button id="delete-room" class="ghost danger" title="대화방 삭제">삭제</button>
+      </header>
+      <div class="room-controls">
+        <label class="small">답하는 방식
+          <select id="room-mode">
+            <option value="lead">팀장 AI가 잘하는 AI에게 나눠 맡기고 종합</option>
+            <option value="compare">모두 동시에 답하고 나란히 비교 → 종합</option>
+            <option value="all">차례로 답하기 (앞 AI의 답을 이어받아)</option>
+          </select>
+        </label>
+        <label class="small">팀장 <select id="room-lead"></select></label>
+        <label class="small">AI가 답하는 때
+          <select id="room-when">
+            <option value="always">메시지마다 답하기</option>
+            <option value="mention">@이름으로 불렀을 때만</option>
+          </select>
+        </label>
+        <label class="small" title="답한 뒤 AI끼리 서로의 답을 두고 몇 라운드 더 이야기할지">답한 뒤 AI끼리 <input id="room-followup" type="number" min="0" max="10" value="0" class="num" /> 라운드 더</label>
+        <label class="small" title="최종 답에 나온 계산을 코드로 다시 계산해서 틀린 숫자를 찾아요"><input id="room-numcheck" type="checkbox" /> 숫자 자동 검산</label>
+        <label class="small" title="요청한 항목이 답에 다 들어갔는지 확인해요. AI가 '다뤘다'고 댄 문장이 실제로 답에 있는지 코드로 대조해요"><input id="room-coverage" type="checkbox" /> 누락 자동 체크</label>
+        <label class="small"><input id="room-auto" type="checkbox" /> 연결된 AI 자동 참여</label>
+      </div>
+      <div class="room-body">
+        <div class="chat">
+          <div id="messages" class="messages"></div>
+          <div id="typing" class="typing muted small"></div>
+          <div class="auto-bar">
+            <span>AI끼리 대화</span>
+            <input id="auto-rounds" type="number" min="1" max="50" value="3" /> 라운드
+            <button id="auto-start" class="primary">시작</button>
+            <button id="debate-open" class="ghost" type="button">⚖ 토론</button>
+            <button id="stop" class="ghost">멈춤</button>
+            <button id="resume" class="primary" hidden title="서버가 다시 켜지면서 멈춘 진행을 이어서 해요">이어서 하기</button>
+            <span id="run-status" class="muted small"></span>
+          </div>
+          <form id="debate-panel" class="debate-panel" hidden>
+            <div class="row between"><strong>AI 토론</strong><button type="button" id="debate-close" class="ghost small">닫기</button></div>
+            <input id="debate-topic" placeholder="토론 주제 (예: 주 4일제를 도입해야 할까?)" required />
+            <div class="debate-row">
+              <label class="small">라운드 <input id="debate-rounds" type="number" min="1" max="10" value="3" class="num" /></label>
+              <label class="small">심판 <select id="debate-judge"></select></label>
+              <input id="debate-sides" placeholder="입장 (비우면 심판이 정해요. 예: 찬성, 반대)" />
+            </div>
+            <div class="muted small">AI들이 입장을 나눠 첫 주장 → 서로 반박을 라운드 수만큼 하고, 마지막에 심판이 근거를 따져 결론을 내요.</div>
+            <div class="row" style="justify-content:flex-end"><button class="primary" type="submit">토론 시작</button></div>
+          </form>
+          <div id="attachments" class="attachments" hidden></div>
+          <form id="composer" class="composer">
+            <textarea id="input" rows="2" placeholder="메시지 입력 (Enter 전송, Shift+Enter 줄바꿈). @이름 으로 특정 AI만 부를 수 있어요. 사진은 붙여넣기(Ctrl/⌘+V)로 넣을 수 있어요."></textarea>
+            <div class="composer-side">
+              <label class="ghost small attach-btn" title="사진 첨부 (붙여넣기·끌어놓기도 돼요)">📎 사진<input id="attach-input" type="file" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden /></label>
+              <button class="primary" type="submit">전송</button>
+            </div>
+          </form>
+        </div>
+        <aside class="participants">
+          <div class="row between"><h3>참가자</h3><button id="add-participant" class="ghost">+ 추가</button></div>
+          <button id="open-setup" class="ghost small wide">어떤 AI를 넣을지 추천받기</button>
+          <div id="participant-list"></div>
+          <button id="save-participants" class="primary wide">참가자 저장</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="view-session" class="view hidden">
+      <header class="room-head">
+        <div>
+          <div id="session-title" class="title"></div>
+          <div id="session-meta" class="muted small"></div>
+        </div>
+        <button id="session-to-room" class="primary">이 대화를 대화방으로 가져와 AI들과 이어가기</button>
+      </header>
+      <div id="session-messages" class="messages padded"></div>
+    </section>
+
+    <section id="view-settings" class="view hidden">
+      <div class="settings">
+        <section id="sync-panel" class="sync-panel">
+          <h2>계정 · 기기 동기화</h2>
+          <div id="sync-out">
+            <p class="muted small">같은 계정으로 로그인한 기기끼리 대화방, 메시지, 이 컴퓨터의 CLI 세션 기록을 주고받아요. 모든 데이터는 각 기기에 그대로 있고, 중계 서버에는 이 기기에서 암호화한 내용만 올라가요. 비밀번호는 서버로 보내지 않아서, 잊어버리면 서버의 데이터를 되살릴 수 없어요(각 기기의 데이터는 남아 있어요).</p>
+            <form id="sync-form">
+              <label>중계 서버 주소 <input name="server" placeholder="http://내-맥-이름:4318" required /></label>
+              <label>아이디 <input name="username" autocomplete="username" required /></label>
+              <label>비밀번호 (10자 이상, 문장처럼 길게) <input name="password" type="password" autocomplete="current-password" required /></label>
+              <label>이 기기 이름 (선택) <input name="deviceName" placeholder="예: 내 맥북" /></label>
+              <label>초대 코드 (두 번째 계정부터, 중계 서버의 RELAY_INVITE) <input name="invite" autocomplete="off" /></label>
+              <div class="row">
+                <button class="primary" type="submit" data-action="login">로그인</button>
+                <button type="submit" data-action="signup">새 계정 만들기</button>
+                <span id="sync-msg" class="muted small"></span>
+              </div>
+            </form>
+            <p class="muted small">중계 서버는 <code>npm run relay</code>로 띄워요. 실행 방법은 README의 "계정 · 기기 동기화"를 보세요.</p>
+          </div>
+          <div id="sync-in" class="hidden">
+            <p><b id="sync-user"></b> 로 로그인됨 · 이 기기: <span id="sync-device"></span></p>
+            <p id="sync-status" class="muted small"></p>
+            <label class="check"><input type="checkbox" id="sync-opt-sessions" /> 이 기기의 CLI·앱 세션 기록도 올리기</label>
+            <label class="check"><input type="checkbox" id="sync-opt-secrets" /> API 키도 동기화 (암호화되어 전송, 기기마다 켜야 받아요)</label>
+            <div class="row">
+              <button id="sync-now">지금 동기화</button>
+              <button id="sync-logout">로그아웃</button>
+            </div>
+            <h3>연결된 기기</h3>
+            <ul id="sync-devices" class="plain"></ul>
+            <details>
+              <summary>비밀번호 바꾸기</summary>
+              <form id="sync-password-form">
+                <p class="muted small">계정 키도 새로 바뀌어요. 다른 기기는 모두 로그아웃되고, 새 비밀번호로 다시 로그인하면 그 기기의 대화가 다시 합쳐져요. 기기를 잃어버렸거나 비밀번호가 새어 나갔을 때 쓰세요.</p>
+                <label>지금 비밀번호 <input name="password" type="password" autocomplete="current-password" required /></label>
+                <label>새 비밀번호 (10자 이상) <input name="newPassword" type="password" autocomplete="new-password" required /></label>
+                <div class="row"><button class="primary" type="submit">바꾸기</button><span id="sync-password-msg" class="muted small"></span></div>
+              </form>
+            </details>
+          </div>
+        </section>
+
+        <h2>AI 연결 도우미</h2>
+        <p class="muted small">이 컴퓨터에서 바로 쓸 수 있는 AI를 찾고, 필요한 것에 맞춰 추천해 드려요. 명령은 복사해서 터미널에 붙여 넣고, 키는 붙여 넣으면 바로 테스트해요.</p>
+        <div class="need-tabs" id="need-tabs">
+          <button data-need="free" class="active">무료로</button>
+          <button data-need="local">내 컴퓨터에서만</button>
+          <button data-need="quality">성능 우선</button>
+          <button data-need="all">전체</button>
+        </div>
+        <div id="setup-cards" class="setup-cards"></div>
+
+        <details class="advanced">
+        <summary>고급 설정 (키·주소 직접 입력, 세션 폴더)</summary>
+        <h2>AI 연결</h2>
+        <p class="muted small">유료 요금제나 결제 없이도 쓸 수 있어요. 키는 이 컴퓨터의 <code>data/settings.json</code>에만 저장되고 서버는 127.0.0.1에서만 열립니다. 환경 변수로 넣어도 됩니다.</p>
+        <form id="settings-form">
+          <h3>무료로 쓰기</h3>
+          <p class="muted small">
+            <b>Gemini CLI</b>: 설치 후 개인 Google 계정으로 로그인하면 무료 할당량으로 참가자가 됩니다 (키 불필요).<br />
+            <b>Codex CLI</b>: ChatGPT Free 계정으로 로그인해도 쓸 수 있어요 (사용량 적음).<br />
+            <b>Ollama</b>: 내 컴퓨터에서 모델을 돌리므로 완전히 무료입니다.<br />
+            <b>무료 API 키</b>: Google AI Studio(Gemini), OpenRouter(:free 모델), Groq는 결제 없이 키를 발급받을 수 있어요.
+          </p>
+          <label>Gemini API 키 (Google AI Studio, 무료 발급) <input name="GEMINI_API_KEY" autocomplete="off" /></label>
+          <label>OpenRouter API 키 (무료 모델용) <input name="OPENROUTER_API_KEY" autocomplete="off" /></label>
+          <label>Groq API 키 (무료 발급) <input name="GROQ_API_KEY" autocomplete="off" /></label>
+          <label>Hugging Face 토큰 (크레딧 필요) <input name="HF_TOKEN" autocomplete="off" /></label>
+          <label>Ollama 주소 <input name="OLLAMA_BASE_URL" placeholder="http://127.0.0.1:11434" /></label>
+          <label>CLI 경로 (자동으로 못 찾을 때만)
+            <input name="GEMINI_CLI_PATH" placeholder="gemini" />
+            <input name="CODEX_CLI_PATH" placeholder="codex" />
+            <input name="CLAUDE_CLI_PATH" placeholder="claude (Claude Pro/Max 로그인 필요)" />
+          </label>
+          <h3>유료 API (선택)</h3>
+          <label>Anthropic API 키 <input name="ANTHROPIC_API_KEY" autocomplete="off" /></label>
+          <label>OpenAI API 키 <input name="OPENAI_API_KEY" autocomplete="off" /></label>
+          <label>OpenAI 호환 Base URL (선택, LM Studio·vLLM 등, 로컬이면 키 없이 무료) <input name="OPENAI_BASE_URL" placeholder="https://api.openai.com/v1" /></label>
+          <label>세션 폴더 직접 추가 (한 줄에 하나, <code>이름 | 경로</code>)
+            <textarea id="custom-sources" rows="4" placeholder="Muse | ~/Library/Application Support/Muse&#10;Pickle | ~/Library/Application Support/Pickle"></textarea>
+            <span class="muted small">목록에 없는 앱이나 CLI의 기록 폴더를 넣으면 그 안의 .json / .jsonl 파일에서 대화를 찾아 세션 모음에 보여 줍니다.</span>
+          </label>
+          <button class="primary" type="submit">저장</button>
+          <span id="settings-saved" class="muted small"></span>
+        </form>
+        <h3>연결 상태</h3>
+        <ul id="provider-status" class="plain"></ul>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <template id="participant-tpl">
+    <div class="participant">
+      <div class="row">
+        <input type="color" class="p-color" />
+        <input class="p-name" placeholder="이름" />
+        <label class="small"><input type="checkbox" class="p-enabled" /> 참여</label>
+        <button class="ghost danger p-remove" title="제거">✕</button>
+      </div>
+      <select class="p-provider"></select>
+      <div class="row share-row">
+        <select class="p-share" title="이 AI에게 보여 줄 범위">
+          <option value="all">대화 전체를 보여 줌</option>
+          <option value="recent">최근 12개만 보여 줌</option>
+          <option value="minimal">이번 요청과 그 답만 보여 줌</option>
+        </select>
+        <label class="small" title="붙인 사진을 이 AI에게도 보낼지"><input type="checkbox" class="p-images" /> 사진</label>
+      </div>
+      <select class="p-role" title="역할">
+        <option value="worker">작업 (답하기)</option>
+        <option value="reviewer">검수 (최종 답의 숫자·누락·환각 확인)</option>
+      </select>
+      <input class="p-model" placeholder="모델" />
+      <datalist></datalist>
+      <textarea class="p-persona" rows="2" placeholder="역할/성격 (예: 반대 의견을 내는 비평가)"></textarea>
+    </div>
+  </template>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

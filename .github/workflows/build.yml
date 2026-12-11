@@ -1,0 +1,141 @@
+# Builds the installers in the public repo (LLM-control-center/service-release).
+#   push a tag vX.Y.Z  → builds the Mac .dmg and Android .apk and publishes a GitHub Release
+#   push to a branch   → builds both and keeps them as workflow artifacts (no release)
+#
+# Signing (all optional; without them the build still works):
+#   MAC_CERT_P12_BASE64, MAC_CERT_PASSWORD             Developer ID Application certificate (.p12, base64)
+#   APPLE_API_KEY_P8, APPLE_API_KEY_ID, APPLE_API_ISSUER App Store Connect API key for notarization
+#   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+#   ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD             Android release key (keep a backup: updates need the same key)
+name: Build installers
+
+on:
+  push:
+    branches: ['**', '!gh-pages']
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - name: Install
+        working-directory: desktop
+        run: npm ci --no-audit --no-fund
+      - name: Version from tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        working-directory: desktop
+        run: npm version --no-git-tag-version --allow-same-version "${GITHUB_REF_NAME#v}"
+      - name: Test
+        working-directory: desktop
+        run: npm test
+      - name: Build dmg
+        working-directory: desktop
+        env:
+          MAC_CERT_P12_BASE64: ${{ secrets.MAC_CERT_P12_BASE64 }}
+          MAC_CERT_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: |
+          set -euo pipefail
+          # Only pass non-empty values on, so electron-builder never sees half a setup.
+          unset_empty() { for v in "$@"; do [ -n "${!v:-}" ] || unset "$v"; done; }
+          unset_empty APPLE_API_KEY_ID APPLE_API_ISSUER
+          if [ -n "${MAC_CERT_P12_BASE64:-}" ]; then
+            export CSC_LINK="$MAC_CERT_P12_BASE64" CSC_KEY_PASSWORD="$MAC_CERT_PASSWORD"
+            if [ -n "${APPLE_API_KEY_P8:-}" ]; then
+              printf '%s' "$APPLE_API_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
+              export APPLE_API_KEY="$RUNNER_TEMP/AuthKey.p8"
+            else
+              echo "::warning::APPLE_API_KEY_* not set: the dmg is signed but not notarized"
+            fi
+            unset MAC_CERT_P12_BASE64 MAC_CERT_PASSWORD APPLE_API_KEY_P8
+            npx electron-builder --mac dmg --universal --publish never
+          else
+            echo "::warning::MAC_CERT_P12_BASE64 not set: ad-hoc signed dmg (Gatekeeper asks once)"
+            unset MAC_CERT_P12_BASE64 MAC_CERT_PASSWORD APPLE_API_KEY_P8 APPLE_API_KEY_ID APPLE_API_ISSUER
+            CSC_IDENTITY_AUTO_DISCOVERY=false npx electron-builder --mac dmg --universal --publish never \
+              -c.mac.identity=- -c.mac.hardenedRuntime=false
+          fi
+          ls -la dist
+      - uses: actions/upload-artifact@v5
+        with:
+          name: mac
+          path: desktop/dist/LLM-Control-Center-mac.dmg
+          if-no-files-found: error
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '9.6.0'
+      - name: Build apk
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "${ANDROID_KEYSTORE_BASE64:-}" ]; then
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
+          else
+            echo "::warning::ANDROID_KEYSTORE_BASE64 not set: apk signed with a throwaway debug key"
+          fi
+          version=$(node -p "require('./desktop/package.json').version")
+          case "$GITHUB_REF" in refs/tags/v*) version="${GITHUB_REF_NAME#v}";; esac
+          gradle -p android assembleRelease -PappVersion="$version" --no-daemon
+          mkdir -p out && cp android/app/build/outputs/apk/release/app-release.apk out/LLM-Control-Center-android.apk
+          rm -f "$RUNNER_TEMP/release.jks"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: android
+          path: out/LLM-Control-Center-android.apk
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [mac, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          path: out
+          merge-multiple: true
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          (cd out && shasum -a 256 *.dmg *.apk > SHA256SUMS.txt)
+          tag="$GITHUB_REF_NAME"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --verify-tag --title "LLM Control Center ${tag#v}" --notes-file .github/RELEASE_NOTES.md
+          fi
+          gh release upload "$tag" out/LLM-Control-Center-mac.dmg out/LLM-Control-Center-android.apk out/SHA256SUMS.txt --clobber

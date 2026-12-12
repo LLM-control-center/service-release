@@ -50,15 +50,18 @@ if (faqLd) {
   });
 }
 
-// Only checked on macOS so far: say so on other systems instead of hiding it.
+// Installers exist for Mac (and Android as a client): say so on other systems instead of hiding it.
 const note = document.getElementById('os-note');
 const ua = navigator.userAgent;
 if (note) {
-  if (/Android|iPhone|iPad/i.test(ua)) {
-    note.textContent = '컴퓨터에서 설치해요. 휴대폰에서는 이 링크를 나중에 컴퓨터로 열어 주세요.';
+  if (/Android/i.test(ua)) {
+    note.textContent = 'Android 앱은 Mac 앱에 연결해서 써요. Mac에 먼저 설치한 뒤 아래 설치 안내의 Android용 파일을 받으세요.';
+    note.hidden = false;
+  } else if (/iPhone|iPad/i.test(ua)) {
+    note.textContent = 'iPhone 앱은 아직 없어요. Mac에서 이 페이지를 열어 설치해 주세요.';
     note.hidden = false;
   } else if (/Windows|Linux/i.test(ua) && !/Mac/i.test(ua)) {
-    note.textContent = '지금은 macOS에서 확인했어요. Windows·Linux에서도 Node.js 20이면 돌도록 만들었지만 아직 확인 전이에요.';
+    note.textContent = '설치 파일은 지금 Mac용만 있어요. Windows·Linux에서는 Node.js 20으로 코드를 받아 실행할 수 있어요.';
     note.hidden = false;
   }
 }

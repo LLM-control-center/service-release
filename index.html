@@ -37,11 +37,11 @@
     "name": "LLM Control Center",
     "description": "여러 AI를 한 대화방에 모아 일을 나누고 서로의 답을 검산하는 로컬 전용 앱",
     "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "macOS (Node.js 20 이상)",
+    "operatingSystem": "macOS 12 이상, Android 8 이상",
     "softwareVersion": "0.1.0",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
     "url": "https://llm-control-center.project-hh.com/",
-    "downloadUrl": "https://github.com/LLM-control-center/service-release"
+    "downloadUrl": "https://github.com/LLM-control-center/service-release/releases/latest"
   }
   </script>
   <script type="application/ld+json" id="faq-ld"></script>
@@ -73,7 +73,7 @@
           <a class="btn btn-primary btn-lg" href="#install" data-event="cta-hero">무료로 설치하기</a>
           <a class="btn btn-secondary btn-lg" href="https://github.com/LLM-control-center/service-release" data-event="github-hero">GitHub에서 코드 보기</a>
         </div>
-        <p class="meta">Node.js 20 이상 · 별도 패키지 설치 없음 · API 키 없이도 시작</p>
+        <p class="meta">Mac 앱 · Android 앱 · API 키 없이도 시작</p>
         <p class="os-note" id="os-note" hidden></p>
         <div class="works">
           <p class="caption">함께 쓸 수 있는 AI</p>
@@ -186,23 +186,23 @@
     <section class="section" id="install">
       <div class="wrap">
         <header class="sec-head">
-          <h2>명령 두 줄이면 첫 대화를 시작해요</h2>
-          <p>설치 파일 없이 Node.js로 실행해요. AI가 하나도 없어도 Mock 참가자로 바로 써 볼 수 있어요.</p>
+          <h2>설치 파일 하나로 첫 대화를 시작해요</h2>
+          <p>Mac에 앱을 설치하면 끝이에요. AI가 하나도 없어도 Mock 참가자로 바로 써 볼 수 있어요.</p>
         </header>
         <div class="install">
           <ol class="steps items">
-            <li><span class="num">01</span><h3>Node.js 20 이상 설치</h3><p><a href="https://nodejs.org/">nodejs.org</a>에서 LTS 버전을 받아요.</p></li>
-            <li><span class="num">02</span><h3>코드 받기</h3><p>GitHub에서 저장소를 내려받아요.</p>
-              <div class="code"><code>git clone https://github.com/LLM-control-center/service-release.git</code><button type="button" class="copy" aria-label="명령 복사">복사</button></div></li>
-            <li><span class="num">03</span><h3>실행하기</h3><p>브라우저에서 <code class="inline">http://127.0.0.1:4317</code>을 열어요.</p>
-              <div class="code"><code>cd service-release &amp;&amp; npm start</code><button type="button" class="copy" aria-label="명령 복사">복사</button></div></li>
-            <li><span class="num">04</span><h3>AI 연결하기</h3><p>설정 → AI 연결 도우미에서 쓸 수 있는 AI를 한 번에 추가해요.</p></li>
+            <li><span class="num">01</span><h3>Mac 앱 받기</h3><p>Apple Silicon과 Intel Mac 모두 이 파일 하나로 돼요.</p>
+              <div class="buttons"><a class="btn btn-primary btn-lg" href="https://github.com/LLM-control-center/service-release/releases/latest/download/LLM-Control-Center-mac.dmg" data-event="download-mac">Mac용 다운로드 (.dmg)</a></div></li>
+            <li><span class="num">02</span><h3>응용 프로그램 폴더로 옮기기</h3><p>dmg를 열고 앱을 응용 프로그램 폴더로 끌어 놓은 뒤 실행해요.</p></li>
+            <li><span class="num">03</span><h3>AI 연결하기</h3><p>설정 → AI 연결 도우미에서 쓸 수 있는 AI를 한 번에 추가해요.</p></li>
+            <li><span class="num">04</span><h3>휴대폰에서도 쓰기 (선택)</h3><p>Android 앱을 설치하고, Mac 앱 메뉴의 휴대폰 연결에 나온 주소와 6자리 코드를 입력해요. 대화와 키는 Mac에만 있어요.</p>
+              <div class="buttons"><a class="btn btn-secondary btn-lg" href="https://github.com/LLM-control-center/service-release/releases/latest/download/LLM-Control-Center-android.apk" data-event="download-android">Android용 다운로드 (.apk)</a></div></li>
           </ol>
           <aside class="needs" aria-labelledby="needs-title">
             <h3 id="needs-title">필요한 것</h3>
             <dl>
-              <dt>Node.js 20 이상</dt><dd>npm 패키지는 따로 설치하지 않아도 돼요.</dd>
-              <dt>macOS (Windows·Linux는 확인 전)</dt><dd>지금은 macOS에서 확인했어요.</dd>
+              <dt>macOS 12 이상</dt><dd>Windows·Linux 설치 파일은 아직 없어요. Node.js 20이 있으면 <a href="https://github.com/LLM-control-center/service-release">코드</a>로 실행할 수 있어요.</dd>
+              <dt>Android 8 이상 (선택)</dt><dd>휴대폰 앱은 켜져 있는 Mac 앱에 연결해서 써요.</dd>
               <dt>AI 하나 이상 (선택)</dt><dd>없으면 Mock 참가자로 흐름부터 시험해요.</dd>
               <dt>인터넷 (AI 호출할 때만)</dt><dd>Ollama 같은 로컬 모델은 인터넷 없이도 돼요.</dd>
             </dl>
@@ -227,9 +227,9 @@
           <details><summary>어떤 AI를 쓸 수 있나요?</summary><div class="answer"><p>Claude, OpenAI와 호환 서버, Gemini, Ollama, OpenRouter, Groq를 API로, Gemini CLI·Codex CLI·Claude Code는 로그인 그대로 연결해요. 피클, Muse처럼 API가 없는 앱은 복사·붙여넣기로 참여해요.</p></div></details>
           <details><summary>API 키가 하나도 없어도 되나요?</summary><div class="answer"><p>네. 로그인된 CLI가 있으면 키 없이 자동으로 연결되고, 아무것도 없으면 Mock 참가자로 전체 흐름을 시험할 수 있어요.</p></div></details>
           <details><summary>예전에 다른 AI와 나눈 대화도 볼 수 있나요?</summary><div class="answer"><p>Claude Code, Codex CLI, Gemini CLI, Copilot CLI, OpenCode, pi 기록을 자동으로 읽어 와요. ChatGPT·Claude.ai는 내보내기 파일(conversations.json)을 올리면 돼요. 원본 폴더는 읽기만 해요.</p></div></details>
-          <details><summary>휴대폰에서도 쓸 수 있나요?</summary><div class="answer"><p>모바일 앱은 아직 없어요. 접속 토큰(LLMCC_TOKEN)을 정하고 열면 같은 네트워크의 휴대폰 브라우저에서 쓸 수 있어요. 화면은 좁은 폭에 맞게 바뀌어요.</p></div></details>
-          <details><summary>설치할 때 보안 경고가 뜨나요?</summary><div class="answer"><p>설치 파일이 아니라 Node.js로 실행해서 앱 서명 경고는 뜨지 않아요. CLI는 읽기 전용·빈 작업 폴더에서 돌아서 내 프로젝트 파일을 건드리지 않아요.</p></div></details>
-          <details><summary>업데이트와 문제 신고는 어떻게 하나요?</summary><div class="answer"><p>저장소 폴더에서 <code class="inline">git pull</code>을 하면 최신 버전이 돼요. 문제나 제안은 <a href="https://github.com/LLM-control-center/service-release/issues">GitHub 이슈</a>로 알려 주세요.</p></div></details>
+          <details><summary>휴대폰에서도 쓸 수 있나요?</summary><div class="answer"><p>Android 앱이 있어요. Mac 앱 메뉴의 휴대폰 연결에서 접속을 허용하고 6자리 코드로 한 번 연결하면, 같은 Wi-Fi에서 Mac의 대화방을 그대로 써요. 집 밖에서는 Tailscale로 연결해요.</p></div></details>
+          <details><summary>설치할 때 보안 경고가 뜨나요?</summary><div class="answer"><p>Mac 앱은 Apple 공증을 받아 경고 없이 열려요. Android 앱은 스토어 밖에서 받는 파일이라 처음 한 번 "출처를 알 수 없는 앱 설치"를 허용해야 해요. CLI는 읽기 전용·빈 작업 폴더에서 돌아서 내 프로젝트 파일을 건드리지 않아요.</p></div></details>
+          <details><summary>업데이트와 문제 신고는 어떻게 하나요?</summary><div class="answer"><p>새 버전은 <a href="https://github.com/LLM-control-center/service-release/releases">릴리스 페이지</a>에서 받아 덮어 설치하면 돼요. 대화와 설정은 그대로 남아요. 문제나 제안은 <a href="https://github.com/LLM-control-center/service-release/issues">GitHub 이슈</a>로 알려 주세요.</p></div></details>
         </div>
       </div>
     </section>
@@ -252,7 +252,7 @@
       </div>
       <nav class="footer-links" aria-label="바깥 링크">
         <a href="https://github.com/LLM-control-center/service-release">GitHub</a>
-        <a href="https://github.com/LLM-control-center/service-release/commits/main">릴리스 노트</a>
+        <a href="https://github.com/LLM-control-center/service-release/releases">릴리스 노트</a>
         <a href="https://github.com/LLM-control-center/service-release/issues">문제 신고 · 피드백</a>
         <a href="https://github.com/LLM-control-center/service-release#보안">개인정보 안내</a>
       </nav>

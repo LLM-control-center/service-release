@@ -1,0 +1,84 @@
+{
+  "name": "llm-control-center-desktop",
+  "productName": "LLM Control Center",
+  "version": "0.1.0",
+  "description": "macOS app for LLM Control Center: runs the local server and shows it in a window.",
+  "type": "module",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac dmg --universal --publish never",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.llmcontrolcenter.app",
+    "productName": "LLM Control Center",
+    "copyright": "LLM Control Center",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "phone.js",
+      "preload.cjs",
+      "phone.html",
+      "phone.css",
+      "phone-ui.js",
+      "package.json",
+      {
+        "from": "..",
+        "to": ".",
+        "filter": [
+          "server.js",
+          "src/**/*",
+          "public/**/*"
+        ]
+      }
+    ],
+    "asar": true,
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "extendInfo": {
+        "NSLocalNetworkUsageDescription": "휴대폰 앱이 같은 네트워크에서 이 Mac에 연결할 때 써요."
+      }
+    },
+    "dmg": {
+      "title": "LLM Control Center",
+      "artifactName": "LLM-Control-Center-mac.${ext}",
+      "contents": [
+        {
+          "x": 150,
+          "y": 190
+        },
+        {
+          "x": 390,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ],
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    }
+  }
+}

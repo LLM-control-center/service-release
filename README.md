@@ -2,7 +2,7 @@
 
 여러 LLM이 한 방에서 같이 대화하고, 여러 AI 도구의 세션을 한곳에 모아 보는 **로컬 전용** 서비스입니다.
 
-소개 페이지: https://llm-control-center.github.io/service-release/
+소개 페이지: https://llm-control-center.project-hh.com/
 
 - **대화방**: Claude, OpenAI(및 호환 서버), Gemini, Ollama 모델을 참가자로 넣고 함께 대화합니다. `@이름`으로 특정 AI만 부를 수 있습니다.
 - **연결된 AI 자동 참여**: 설치·로그인된 CLI, 등록한 키, 실행 중인 Ollama를 감지해서 대화방에 자동으로 참가시킵니다. 연결이 끊긴 AI는 자동으로 빠지고, 아무것도 없으면 Mock 참가자로 시작합니다. 방마다 끌 수 있어요.

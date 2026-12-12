@@ -261,7 +261,7 @@ function buildMenu() {
       role: 'help',
       label: '도움말',
       submenu: [
-        { label: '홈페이지', click: () => shell.openExternal('https://llm-control-center.github.io/service-release/') },
+        { label: '홈페이지', click: () => shell.openExternal('https://llm-control-center.project-hh.com/') },
         { label: '문제 신고', click: () => shell.openExternal('https://github.com/LLM-control-center/service-release/issues') },
       ],
     },

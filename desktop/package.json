@@ -8,7 +8,7 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --mac dmg --universal --publish never",
+    "dist": "electron-builder --mac dmg --arm64 --x64 --publish never",
     "test": "node --test test/*.test.js"
   },
   "devDependencies": {
@@ -47,7 +47,8 @@
         {
           "target": "dmg",
           "arch": [
-            "universal"
+            "arm64",
+            "x64"
           ]
         }
       ],
@@ -62,7 +63,7 @@
     },
     "dmg": {
       "title": "LLM Control Center",
-      "artifactName": "LLM-Control-Center-mac.${ext}",
+      "artifactName": "LLM-Control-Center-mac-${arch}.${ext}",
       "contents": [
         {
           "x": 150,
@@ -79,6 +80,10 @@
         "width": 540,
         "height": 380
       }
-    }
+    },
+    "electronLanguages": [
+      "ko",
+      "en"
+    ]
   }
 }

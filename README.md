@@ -33,7 +33,7 @@
 
 ## 설치
 
-- **Mac**: [Releases](https://github.com/LLM-control-center/service-release/releases/latest)에서 `LLM-Control-Center-mac.dmg`를 받아 응용 프로그램 폴더로 옮기면 돼요. 서버가 앱 안에서 돌고, 데이터는 `~/Library/Application Support/LLM Control Center/data`에 저장돼요.
+- **Mac**: [Releases](https://github.com/LLM-control-center/service-release/releases/latest)에서 Apple Silicon Mac은 `LLM-Control-Center-mac-arm64.dmg`, Intel Mac은 `LLM-Control-Center-mac-x64.dmg`를 받아 응용 프로그램 폴더로 옮기면 돼요. 서버가 앱 안에서 돌고, 데이터는 `~/Library/Application Support/LLM Control Center/data`에 저장돼요.
 - **Android**: 같은 곳의 `LLM-Control-Center-android.apk`. 휴대폰은 CLI를 돌릴 수 없어서 Mac 앱에 붙는 클라이언트예요. Mac 앱 메뉴 **휴대폰 연결…**에서 "휴대폰에서 접속 허용"을 켜고, 나온 주소와 6자리 코드를 입력하면 Mac의 화면을 그대로 써요. 코드는 10분 동안 한 번만 쓸 수 있고 5번 틀리면 30초 잠겨요. "연결된 휴대폰 모두 끊기"는 접속 토큰을 바꿔요. 같은 Wi-Fi에서는 HTTP라 내용이 암호화되지 않으니, 밖에서 쓰거나 공용 Wi-Fi라면 Tailscale 주소(100.x)를 쓰세요.
 - 설치 파일 빌드: `desktop/`(Electron, `npm run dist`)와 `android/`(Gradle). 공개 저장소에서 `vX.Y.Z` 태그를 올리면 GitHub Actions가 둘 다 빌드해 Release에 올려요(`release/workflows/build.yml`).
 
